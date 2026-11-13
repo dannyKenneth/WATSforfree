@@ -7,11 +7,13 @@ import { signIn, signUp } from "@/app/actions/auth";
 interface AuthFormProps {
   mode: "login" | "signup";
   confirmationFailed?: boolean;
+  showLocalPreview?: boolean;
 }
 
 export default function AuthForm({
   mode,
   confirmationFailed = false,
+  showLocalPreview = false,
 }: AuthFormProps) {
   const isSignUp = mode === "signup";
   const [state, formAction, isPending] = useActionState(
@@ -101,6 +103,15 @@ export default function AuthForm({
                 : "Log in"}
           </button>
         </form>
+
+        {showLocalPreview && (
+          <Link
+            href="/preview"
+            className="mt-4 flex w-full justify-center rounded-xl border border-white/10 px-4 py-3 text-sm font-medium text-slate-200 transition hover:border-amber-400/50 hover:text-amber-300"
+          >
+            Open local preview (no login)
+          </Link>
+        )}
 
         <p className="mt-6 text-center text-sm text-slate-400">
           {isSignUp ? "Already have an account?" : "New to WATsForFree?"}{" "}

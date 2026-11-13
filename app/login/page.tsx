@@ -11,6 +11,7 @@ export default async function LoginPage({ searchParams }: LoginPageProps) {
     <AuthForm
       mode="login"
       confirmationFailed={confirmation === "failed"}
+      showLocalPreview={process.env.NODE_ENV === "development"}
     />
   );
 }
