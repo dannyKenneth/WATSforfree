@@ -1,7 +1,9 @@
+import VoteControl from '@/components/VoteControl';
+import {hasVoting,type VoteSnapshot} from '@/lib/votes';
 import Link from 'next/link';
 import { eventTime, type PublicListing } from '@/lib/community';
 
-export default function CommunityCard({listing, detail=false}:{listing:PublicListing;detail?:boolean}) {
+export default function CommunityCard({listing, detail=false,voteState}:{listing:PublicListing;detail?:boolean;voteState?:VoteSnapshot}) {
   return <article className="min-w-0 rounded-xl border border-white/15 p-5 text-slate-200">
     <div className="mb-3 flex flex-wrap gap-2 text-sm text-amber-200">
       <span>{listing.pricing}</span><span>· {listing.category}</span><span>· {listing.campus}</span>
@@ -19,6 +21,7 @@ export default function CommunityCard({listing, detail=false}:{listing:PublicLis
     </dl>
     <p className="mt-5 text-sm"><a href={listing.sourceUrl} target="_blank" rel="noopener noreferrer" className="text-amber-200 underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-amber-400">Organizer/source details</a></p>
     <p className="mt-2 text-xs text-slate-400">Last checked: {eventTime(listing.lastChecked)} (Toronto)</p>
+    {hasVoting(listing)&&<VoteControl key={JSON.stringify(voteState)} id={listing.id} title={listing.title} initial={voteState}/>}
     {detail && <p className="mt-4 text-sm text-slate-300">Recurring dates shown exclude recorded closures and exceptions. Availability can change; consult the source before attending.</p>}
   </article>;
 }

@@ -17,7 +17,7 @@ const faqs: FAQItem[] = [
   {
     question: "How do you verify if a free drop is real?",
     answer:
-      "Listings are submitted by fellow students and club organizers. Community upvotes, real-time timestamps, and user confirmations help verify live locations before you walk over."
+      "Submissions are reviewed before publication. Community votes are feedback, not proof of availability. Check the linked organizer for current details before heading out."
   },
   {
     question: "Which campuses and buildings are covered?",

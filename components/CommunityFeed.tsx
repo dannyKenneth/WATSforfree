@@ -1,11 +1,12 @@
 'use client';
+import type {VoteSnapshot} from '@/lib/votes';
 import { useEffect, useMemo, useState } from 'react';
 import CommunityMap from '@/components/CommunityMap';
 import CommunityCard from '@/components/CommunityCard';
 import type { PublicListing } from '@/lib/community';
 import { DEFAULT_MAP_FILTERS, mapFeedListings } from '@/lib/community-map';
 
-export default function CommunityFeed({listings}:{listings:PublicListing[]}) {
+export default function CommunityFeed({listings,voteStates={}}:{listings:PublicListing[];voteStates?:Record<string,VoteSnapshot>}) {
   const [category,setCategory]=useState(DEFAULT_MAP_FILTERS.category), [campus,setCampus]=useState(DEFAULT_MAP_FILTERS.campus);
   const [pricing,setPricing]=useState<'free'|'all'>(DEFAULT_MAP_FILTERS.pricing);
   const [now,setNow]=useState(()=>Date.now());
@@ -25,7 +26,7 @@ export default function CommunityFeed({listings}:{listings:PublicListing[]}) {
     <CommunityMap listings={visible} now={now}/>
     <div id="community-list" tabIndex={-1} className="scroll-mt-6 focus-visible:outline-2 focus-visible:outline-amber-400">
     <p className="my-6 text-sm text-slate-300" role="status">{visible.length} listings</p>
-    {visible.length ? <div className="grid gap-5 md:grid-cols-2">{visible.map(row=><CommunityCard key={row.id} listing={row}/>)}</div>:<p className="rounded border border-white/20 p-6">No verified offers match these filters right now. Try another category or campus, or check back later.</p>}
+    {visible.length ? <div className="grid gap-5 md:grid-cols-2">{visible.map(row=><CommunityCard key={row.id} listing={row} voteState={voteStates[row.id]}/>)}</div>:<p className="rounded border border-white/20 p-6">No verified offers match these filters right now. Try another category or campus, or check back later.</p>}
     </div>
     <p className="mt-6 text-sm text-slate-300">New offers are loaded when you refresh this page.</p>
   </section>;

@@ -46,6 +46,7 @@ export function validRecurrence(r: Recurrence) {
     && [r.start_time,r.end_time].every(t=>typeof t==='string' && /^([01]\d|2[0-3]):[0-5]\d$/.test(t))
     && Array.isArray(r.excluded_dates) && r.excluded_dates.every(validDay)
     && Array.isArray(r.closures) && r.closures.every(c=>c && validDay(c.start)&&validDay(c.end)&&c.start<=c.end)
+    && (r.weekdays===undefined || (Array.isArray(r.weekdays)&&r.weekdays.every(d=>Number.isInteger(d)&&d>=0&&d<=6)))
     && (!['weekly','custom'].includes(r.frequency) || (Array.isArray(r.weekdays)&&r.weekdays.length>0&&r.weekdays.every(d=>Number.isInteger(d)&&d>=0&&d<=6)));
 }
 // Round-trip both modern Toronto offsets: skip nonexistent spring times, and

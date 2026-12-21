@@ -1,5 +1,6 @@
 "use server";
 
+import {listingReturnPath} from "@/lib/votes";
 import { redirect } from "next/navigation";
 import { getSupabasePublicConfig } from "@/lib/supabase/config";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
@@ -80,7 +81,7 @@ export async function signIn(
     return { ...emptyState, error: "Email or password is incorrect." };
   }
 
-  redirect("/listings");
+  redirect(listingReturnPath(formData.get("next")));
 }
 
 export async function signUp(
@@ -122,7 +123,7 @@ export async function signUp(
     ...credentials,
     options: {
       emailRedirectTo: new URL(
-        "/auth/callback?next=%2Flistings",
+        `/auth/callback?next=${encodeURIComponent(listingReturnPath(formData.get("next")))}`,
         siteUrl
       ).toString(),
     },
@@ -136,7 +137,7 @@ export async function signUp(
   }
 
   if (data.session) {
-    redirect("/listings");
+    redirect(listingReturnPath(formData.get("next")));
   }
 
   return {

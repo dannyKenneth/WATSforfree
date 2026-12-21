@@ -8,7 +8,7 @@ import {
   ShieldCheck,
   Filter,
   Calendar,
-  CheckCircle2,
+  MessageSquare,
   Clock,
   Navigation,
   Check,
@@ -163,12 +163,12 @@ export function Features() {
               <div className="w-10 h-10 rounded-xl bg-amber-400/10 border border-amber-400/20 flex items-center justify-center text-amber-400 ">
                 <ShieldCheck className="w-5 h-5" />
               </div>
-              <span className="text-xs font-mono text-emerald-400 font-medium">99.4% ACCURACY</span>
+              <span className="text-xs font-mono text-emerald-400 font-medium">COMMUNITY FEEDBACK</span>
             </div>
 
-            <h3 className="text-xl font-semibold text-white mb-2">Crowdsourced Verification</h3>
+            <h3 className="text-xl font-semibold text-white mb-2">Community Feedback</h3>
             <p className="text-slate-400 text-sm leading-relaxed mb-6">
-              Upvoted and verified by peer students in real-time so expired listings get marked immediately.
+              Upvote or downvote an offer to share feedback. Votes do not confirm availability; check the organizer before heading out.
             </p>
           </div>
 
@@ -176,8 +176,8 @@ export function Features() {
           <div className="p-4 rounded-xl bg-white/[0.03] border border-white/5 space-y-3">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 text-emerald-400" />
-                <span className="text-xs font-semibold text-slate-200">Verified Available</span>
+                <MessageSquare className="w-4 h-4 text-emerald-400" />
+                <span className="text-xs font-semibold text-slate-200">Example community score</span>
               </div>
               <span className="text-xs font-mono font-bold text-amber-400 flex items-center gap-1">
                 <TrendingUp className="w-3.5 h-3.5" />
@@ -186,7 +186,7 @@ export function Features() {
             </div>
             
             <div className="flex gap-1.5 pt-1">
-              <span className="px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 text-[10px] font-mono">Confirmed by @alex_uw</span>
+              <span className="px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 text-[10px] font-mono">Votes do not confirm availability</span>
               <span className="px-2 py-0.5 rounded bg-white/5 text-slate-400 text-[10px] font-mono">1m ago</span>
             </div>
           </div>

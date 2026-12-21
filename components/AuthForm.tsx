@@ -8,11 +8,13 @@ interface AuthFormProps {
   mode: "login" | "signup";
   confirmationFailed?: boolean;
   compact?: boolean;
+  returnTo?: string;
 }
 
 export default function AuthForm({
   mode,
   compact = false,
+  returnTo = "/listings",
   confirmationFailed = false,
 }: AuthFormProps) {
   const isSignUp = mode === "signup";
@@ -42,6 +44,7 @@ export default function AuthForm({
         </p>
 
         <form action={formAction} className="mt-8 space-y-5">
+          <input type="hidden" name="next" value={returnTo}/>
           <div className="space-y-2">
             <label
               htmlFor={isSignUp ? "email" : "identifier"}
@@ -107,7 +110,7 @@ export default function AuthForm({
         <p className="mt-6 text-center text-sm text-slate-400">
           {isSignUp ? "Already have an account?" : "New to WATsForFree?"}{" "}
           <Link
-            href={isSignUp ? "/login" : "/signup"}
+            href={`${isSignUp ? "/login" : "/signup"}?next=${encodeURIComponent(returnTo)}`}
             className="font-medium text-amber-300 hover:text-amber-200"
           >
             {isSignUp ? "Log in" : "Sign up"}
