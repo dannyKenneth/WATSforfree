@@ -61,7 +61,7 @@ instance when wall time repeats. It searches at most 3,660 dates and fails close
 on malformed/exhausted schedules. This modern Toronto resolver supports the current
 UTC-4/UTC-5 rules, not arbitrary historical timezones. Current-term recurring offers
 rank first; future one-offs show Upcoming. Availability unknown never says Available
-now. Unavailable offers are hidden. The map phase adds shared category/pricing controls and permits labeled upcoming
+now. Unavailable offers are hidden. The map phase adds shared category/campus controls and permits labeled upcoming
 pins with verified coordinates; see map-verification.md for current defaults. No invented
 campus fallback pins are used. Client timers remove ended occurrences; refresh fetches
 the next occurrence and new publication states. Publication changes are authoritative
@@ -79,6 +79,4 @@ pricing eligibility, filters, expiry, exceptions/closures, overnight recurrence 
 both DST transitions. Fixtures are under tests/ and cannot be enabled by an app flag.
 `supabase/tests/listing_visibility.sql` tests direct draft-ID reads and private table
 permissions for local database roles in a rolled-back transaction. Run only against
-a disposable local Supabase database. This environment has no local Postgres/Supabase
-CLI, so SQL/RLS integration and fixture-backed HTTP draft URL tests remain to be run
-there. Pure detail-ID tests exercise the same public visibility resolver as the route.
+a disposable local Supabase database. The SQL suite also runs automatically against isolated PGlite PostgreSQL with minimal Auth scaffolding via npm run test:database. Migration 006 aligns raw RLS recurrence visibility and protects private provider IDs; see review-fixes.md. Real Supabase/Auth staging remains a separate release check.

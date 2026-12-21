@@ -1,5 +1,6 @@
 import {createHash} from 'node:crypto';
 import {publicListing,validRecurrence,type CommunityListing} from '../community.ts';
+import {pricingConditions} from '../pricing.ts';
 export type Source={id:string;url:string;kind:'jsonld'|'verified-json'|'bomber'|'manual';enabled:boolean;access_approved:boolean;publish_approved:boolean;official:boolean;permission_note:string;organizers:string[]};
 export type Candidate={sourceId:string;recordId:string;url:string;occurrence:string;identity:string;fingerprint:string;contentHash:string;fields:Record<string,unknown>;evidence:string;decision:'publish'|'hold'|'skip'|'cancel';reasons:string[]};
 export type Known={identity:string;sourceId:string;recordId:string;occurrence:string;fingerprint:string;contentHash:string;adminControlled:boolean;rejected:boolean};
@@ -34,16 +35,17 @@ export function normalizeEvent(raw:unknown,source:Source,at=new Date()):Candidat
   const supplies=/\bfree\s+(?:(?:hot|fresh|vegan|vegetarian|halal|light)\s+)?(?:supplies|stationery|notebooks?|pens|textbooks?|books)\b/i.test(text)||pwyc&&/\b(?:supplies|stationery|notebooks?|pens|textbooks?|books)\b/i.test(text);
   const category=food?'food':merch?'merch':supplies?'supplies':'food';
   const prices=(Array.isArray(e.offers)?e.offers:[e.offers]).map(obj);
-  const purchasingText=text.replace(/\bno purchase (?:is )?(?:required|necessary)\b/gi,'');
-  const purchase=/free\s+with\s+(?:a\s+)?purchase|purchase\s+(?:is\s+)?required|with\s+(?:(?:a|an|any|every|qualifying)\s+)?(?:ticket\s+)?purchase|buy\s+one|\bbogo\b|coupon|\bdiscount|\b\d+%\s*off/i.test(purchasingText);
-  const paidTicket=prices.some(p=>p.price!==undefined&&Number(p.price)>0)||/paid ticket|required paid admission|(?:tickets?|admission|entry)\s*(?:(?:cost|from|is|fee)\s*)?[:=]?\s*\$\s*[1-9]/i.test(text);
+  const conditions=pricingConditions(text);
+  const purchase=conditions.requiresPurchase||conditions.promotion;
+  const paidTicket=conditions.requiresPaidTicket||prices.some(p=>p.price!==undefined&&Number(p.price)>0);
   // Currency anywhere can refer to a minimum, entry fee or a separate paid item.
   // Without a source-specific proof, hold even a suggested donation for review.
-  const unclearPrice=/\$\s*\d|\b\d+(?:\.\d{2})?\s*(?:dollars?|CAD)\b|\b(?:not free|no free|isn.t free)\b/i.test(text);
+  const unclearPrice=conditions.uncertain||/\$\s*\d|\b\d+(?:\.\d{2})?\s*(?:dollars?|CAD)\b|\b(?:not free|no free|isn.t free)\b/i.test(text);
   const local=/^(waterloo|kitchener)$/i.test(locality);
   const categoryCount=Number(food)+Number(merch)+Number(supplies);
   const reasons:string[]=[];
   if(!description)reasons.push('conditions need review');
+  if(!/\bno (?:(?:additional|other) )?purchase (?:is )?(?:required|necessary)\b/i.test(text))reasons.push('no-purchase conditions need explicit source confirmation');
   if(str(e.description).length>2000)reasons.push('long source description needs conditions review');
   if(unclearPrice)reasons.push('monetary or conflicting free wording requires pricing review');
   if(!source.access_approved||!source.permission_note)reasons.push('automated access not approved');

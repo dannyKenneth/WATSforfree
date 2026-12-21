@@ -158,9 +158,4 @@ mapping, stable retry identity, role denial, approval eligibility, and public
 visibility before approval/after unpublishing. `npm run test:listings` covers the
 existing feed/map visibility and scheduling. No fixture seed runs on app startup.
 
-`supabase/tests/submission_moderation.sql` provides a rolled-back local integration
-test for database deduplication, non-admin RPC denial, approval visibility and
-unpublishing. A local Postgres/Supabase runtime is not available in this environment;
-the SQL migration/role tests and a real signed Typeform-to-database delivery therefore
-remain unexecuted. Passing fixture tests are not a claim that those integration
-checks ran. No sponsors or votes are implemented in this phase.
+The transactional SQL scripts now run in the isolated PGlite PostgreSQL harness. They check deduplication, non-admin denial, raw provider-ID privacy, approval, candidate-only resolution and unpublishing. A connected test verifies signed synthetic delivery through actual SQL and saved database reload. This uses minimal Auth scaffolding, not a real GoTrue/Typeform service. Apply migration 006 and follow review-fixes.md before real-provider staging validation.

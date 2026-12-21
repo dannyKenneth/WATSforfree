@@ -6,11 +6,12 @@ import {CAMPUS_BOUNDS,DEFAULT_MAP_FILTERS,mapFeedListings,groupVenues,clusterVen
 const now=new Date('2026-12-21T16:00:00Z');
 const raw=mapFixtures(now);
 const rows=visibleListings(raw,now);
-test('default shared filter keeps all eligible free food including upcoming and unknown-location cards',()=>{
+test('default shared filter keeps Free and PWYC food together including upcoming and unknown-location cards',()=>{
   const feed=mapFeedListings(rows,DEFAULT_MAP_FILTERS,now.getTime());
-  assert.equal(feed.length,5);
+  assert.equal(feed.length,6);
+  assert.ok(feed.some(r=>r.pricing==='Pay what you can'));
   const pins=groupVenues(feed,now.getTime());
-  assert.equal(pins.flatMap(v=>v.listings).length,4);
+  assert.equal(pins.flatMap(v=>v.listings).length,5);
   assert.ok(feed.some(r=>r.availability==='Upcoming'));
   assert.ok(!feed.some(r=>r.title==='Hidden draft'||r.title==='Expired fixture'));
   assert.ok(!pins.flatMap(v=>v.listings).some(r=>r.title==='Fixture unknown coordinates'));
@@ -21,12 +22,12 @@ test('both campus fixture venues fall inside initial/reset bounds',()=>{
     assert.ok(lng>CAMPUS_BOUNDS[0][1]&&lng<CAMPUS_BOUNDS[1][1]);
   }
 });
-test('campus/category/pricing filters supply the same posts to venue groups and cards',()=>{
-  for(const campus of ['all','waterloo','laurier'])for(const category of ['food','merch','supplies'])for(const pricing of ['free','all'] as const){
-    const feed=mapFeedListings(rows,{campus,category,pricing},now.getTime());
+test('campus/category filters supply the same posts to venue groups and cards without splitting prices',()=>{
+  for(const campus of ['all','waterloo','laurier'])for(const category of ['food','merch','supplies']){
+    const feed=mapFeedListings(rows,{campus,category},now.getTime());
     const ids=groupVenues(feed,now.getTime()).flatMap(v=>v.listings).map(r=>r.id).sort();
     assert.deepEqual(ids,feed.filter(r=>r.coordinates).map(r=>r.id).sort());
-    assert.ok(feed.every(r=>(campus==='all'||r.campus===campus)&&r.category===category&&(pricing==='all'||r.pricing==='Free')));
+    assert.ok(feed.every(r=>(campus==='all'||r.campus===campus)&&r.category===category));
   }
 });
 test('shared venues retain all posts and each chooser/detail target is stable and publicly resolvable',()=>{
@@ -41,7 +42,7 @@ test('nearby venues cluster across a grid boundary and separate at close zoom wi
   const project=(v:typeof venues[number])=>({x:v.longitude*10000,y:v.latitude*10000});
   const groups=clusterVenues(venues,project,13);
   assert.ok(groups.length<venues.length);
-  assert.equal(groups.flat().flatMap(v=>v.listings).length,4);
+  assert.equal(groups.flat().flatMap(v=>v.listings).length,5);
   assert.equal(clusterVenues(venues,project,17).length,venues.length);
 });
 test('unverified/empty/future-verified venue coordinates never become pins',()=>{

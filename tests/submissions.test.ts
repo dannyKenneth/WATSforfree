@@ -62,6 +62,9 @@ test('approval validator and shared visibility admit eligible approved posts, no
   for(const patch of [{pricing:'other'},{pricing:'unclear'},{requires_purchase:'on'},{requires_paid_ticket:'on'},{confirmed:''},{latitude:'43',longitude:'-80'}])assert.throws(()=>reviewFields(form(patch),now));
   assert.throws(()=>reviewFields(form({action:'reject',internal_note:''}),now));
   assert.throws(()=>reviewFields(form({recurring_schedule:'Every Monday'}),now));
+  for(const conditions of ['Required purchase of a drink','Registration fee applies','Pay at the door','Fees may apply']){
+    assert.throws(()=>reviewFields(form({conditions}),now),conditions);
+  }
 });
 
 test('review requests authorize before any write; approved/unpublished states flow through the same command service',async()=>{

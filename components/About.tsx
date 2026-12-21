@@ -23,10 +23,10 @@ export default function About() {
                 <Bell className="w-5 h-5" />
               </div>
               <h3 className="landing-item-title">
-                Real-Time Campus Alerts
+                Campus Food Offers
               </h3>
               <p className="landing-copy">
-                Instant notifications the second leftover catering, club snacks, or event refreshments drop anywhere on campus.
+                Browse reviewed food offers and upcoming events. Refresh the feed for newly published posts.
               </p>
             </header>
             <div className="landing-example">
@@ -39,11 +39,11 @@ export default function About() {
                   </span>
                   <div>
                     <div className="text-sm font-semibold text-slate-200">Free Pizza & Drinks</div>
-                    <div className="text-xs text-slate-400">SLC Great Hall • 8 boxes left</div>
+                    <div className="text-xs text-slate-400">Example venue: SLC Great Hall</div>
                   </div>
                 </div>
                 <Badge className="bg-amber-400 text-slate-950 hover:bg-amber-300 font-semibold">
-                  Live Drop
+                  Example only
                 </Badge>
               </div>
             </div>
@@ -59,7 +59,7 @@ export default function About() {
                 Precision Pinpointing
               </h3>
               <p className="landing-copy">
-                Clear building locations, exact floor numbers, and room directions so you never wander lost across campus.
+                Confirmed venue coordinates appear on the map. Posts with unknown coordinates stay in the feed with a location note.
               </p>
             </header>
             <div className="landing-example">
@@ -81,21 +81,21 @@ export default function About() {
                 <Utensils className="w-5 h-5" />
               </div>
               <h3 className="landing-item-title">
-                Dietary Filtering
+                Conditions Up Front
               </h3>
               <p className="landing-copy">
-                Filter drops instantly by dietary preference so you only get pinged for food you can actually eat.
+                Read eligibility, RSVP, student ID, and quantity conditions before attending.
               </p>
             </header>
             <div className="landing-example flex flex-wrap gap-2">
               <Badge className="bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
-                Halal
+                Student ID
               </Badge>
               <Badge className="bg-amber-500/20 text-amber-300 border border-amber-500/30">
-                Vegetarian
+                RSVP
               </Badge>
               <Badge className="bg-sky-500/20 text-sky-300 border border-sky-500/30">
-                Nut-Free
+                While supplies last
               </Badge>
             </div>
           </article>
@@ -107,10 +107,10 @@ export default function About() {
                 <ShieldCheck className="w-5 h-5" />
               </div>
               <h3 className="landing-item-title">
-                Crowdsourced & Community-Verified
+                Reviewed Sources & Community Feedback
               </h3>
               <p className="landing-copy">
-                Live stock updates from students on the ground ensure you only show up when there&apos;s food still remaining.
+                Posts link to their source and show when details were checked. Availability can change; votes do not confirm stock.
               </p>
             </header>
           </article>

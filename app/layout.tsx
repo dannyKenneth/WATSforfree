@@ -26,6 +26,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html
       lang="en"
+      data-scroll-behavior="smooth"
       /* Ensure inter.variable is correctly injected into className here */
       className={`dark ${inter.variable} ${geistSans.variable} ${geistMono.variable} h-full antialiased scroll-smooth`}
     >

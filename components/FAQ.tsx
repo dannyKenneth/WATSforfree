@@ -27,12 +27,12 @@ const faqs: FAQItem[] = [
   {
     question: "Can I post free items or food from my club/event?",
     answer:
-      "Absolutely! Any student or club executive can instantly post free leftovers, pizza drops, textbook giveaways, or corporate merch directly to the feed."
+      "Students and organizers can use Submit a freebie when submissions are open. Every submission stays private until an admin reviews and approves it."
   },
   {
-    question: "How fast do notifications arrive when a drop happens?",
+    question: "How often are listings updated?",
     answer:
-      "Alerts are shared through the web portal when a new drop is verified."
+      "Refresh the feed to see newly approved posts. Approved sources are checked daily when collection is enabled; instant push notifications are not available."
   }
 ];
 

@@ -2,9 +2,9 @@ import 'server-only';
 import { createSupabaseServerClient } from '@/lib/supabase/server';
 import { getSupabasePublicConfig } from '@/lib/supabase/config';
 import { publicListing, visibleListings, type CommunityListing } from './community';
+import {PUBLIC_LISTING_COLUMNS as columns} from './community-columns';
 
 // Do not use select('*'): adding a column must not expand public responses.
-const columns = 'id,slug,title,summary,organizer,category,pricing_type,price_conditions,requires_purchase,requires_paid_ticket,eligibility,campus,location,venue_address,latitude,longitude,location_verified_at,starts_at,ends_at,event_timezone,recurrence,availability,availability_notes,expires_at,publication_status,verification_status,source_url,source_record_id,last_checked_at';
 async function query(offset: number, now: string) {
   if (!getSupabasePublicConfig()) throw new Error('Listings database is not configured.');
   const db = await createSupabaseServerClient();

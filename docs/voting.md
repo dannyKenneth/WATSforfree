@@ -67,7 +67,4 @@ and with moderation unpublishing while a vote waits (vote must reject). Finish b
 signing in with each test account in a browser and checking cards, detail, refresh,
 selected arrow removal, rapid clicks, stale-session errors and safe login returns.
 
-No local Postgres/Supabase runtime is available here. The migration, SQL test,
-real multi-connection race checks, and account-backed browser refresh/sign-in tests
-therefore remain unexecuted. No production data or vote seed is modified by this
-phase, and nothing is deployed.
+The SQL test now executes through npm run test:database in isolated PGlite PostgreSQL. The connected signed-submission test also verifies votes for two accounts and own-vote state after reloading a serialized database. Minimal Auth scaffolding is used; real authenticated browser persistence and multi-connection races remain staging checks. See review-fixes.md. No production data or deployment is changed.

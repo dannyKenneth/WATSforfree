@@ -42,7 +42,7 @@ for this community pipeline rather than a free-merch listing.
 or a permitted JSON array of the same Event shape. Feed support is a defined,
 implemented contract, not a claim that Wat2Do offers that contract. Required for
 automatic publication: exact ISO start/end timestamps with offsets; named organizer
-on the source allowlist; named venue with structured street/locality address in
+on the source allowlist; explicit no-purchase confirmation; named venue with structured street/locality address in
 Waterloo or Kitchener; explicit free advertised food/merch/supplies or PWYC wording;
 approved access and publication permission; an official same-host event URL.
 
@@ -193,8 +193,4 @@ HTTP verifies disabled/unauthorized entry points. The live WUSA read-only run ab
 and the held WUSA Event-page inspection are the only live connector runs claimed; no automated Wat2Do/search/social connector
 is represented as working.
 
-No local Postgres/Supabase runtime is available. SQL transaction/lease/RLS tests,
-real publication/queue writes, actual overlapping deployed workers and scheduled
-HTTP delivery remain unexecuted. The fixtures are not a claim of a production-ready
-source permission, database integration or scheduler activation. See
-`supabase/tests/daily_imports.sql` for the disposable-local transaction check.
+The transactional SQL checks now execute in isolated PGlite PostgreSQL with minimal Auth scaffolding. This covers job leases, deduplication and protected state; real competing connections and scheduled HTTP delivery still require staging. Migration 006 and review-fixes.md describe the current privacy, candidate-resolution and recurrence fixes. Source permissions and provider configuration remain owner setup; no production import or activation ran.

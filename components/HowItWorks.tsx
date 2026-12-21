@@ -7,19 +7,19 @@ const HowItWorks = ({ landing = false }: { landing?: boolean }) => {
       number: "01",
       icon: Search,
       title: "Discover Campus Drops",
-      description: "Browse live updates on free pizza, coffee, textbooks, and club merch happening right now across UWaterloo and Laurier buildings."
+      description: "Browse verified Free and Pay what you can food, merch, and supplies around both schools. Upcoming events show their scheduled time."
     },
     {
       number: "02",
       icon: BellRing,
-      title: "Get Instant Alerts",
-      description: "Never miss a giveaway. Receive real-time notifications the moment a new student perk or corporate freebie hits campus."
+      title: "Check the Details",
+      description: "Read the offer conditions, schedule, and source. Confirm current availability with the organizer."
     },
     {
       number: "03",
       icon: Sparkles,
       title: "Grab & Go",
-      description: "Follow verified location pins and coordinates to claim your freebies before supplies run out. Built for busy student schedules."
+      description: "Open an internal post from a confirmed venue pin, or use the equivalent list when coordinates are unknown."
     }
   ]
 

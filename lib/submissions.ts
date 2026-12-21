@@ -1,5 +1,6 @@
 import {createHmac, timingSafeEqual} from 'node:crypto';
 import {wallTime, validRecurrence, publicListing, type CommunityListing} from './community.ts';
+import {pricingConditions} from './pricing.ts';
 
 export type SubmissionFields = {
   title:string; organizer:string; category:'food'|'merch'|'supplies'; campus:'waterloo'|'laurier'|'community';
@@ -126,6 +127,8 @@ export function reviewFields(form:FormData,now=new Date()) {
   const note=text(form.get('internal_note'),3000,true);
   if(action==='reject'&&!note) throw new Error('Internal rejection note required');
   if(action==='approve'){
+    const conditions=pricingConditions(base.title+' '+base.what_is_free+' '+base.conditions);
+    if(conditions.requiresPurchase||conditions.requiresPaidTicket||conditions.promotion||conditions.uncertain)throw new Error('Resolve purchase or fee wording before publication');
     if(base.recurring_schedule&&!recurrence&&form.get('one_off_confirmed')!=='on')throw new Error('Resolve recurring request');
     if(!confirmed)throw new Error('Confirm source, eligibility, venue and pricing');
     const candidate={...row,id:'review',slug:'review',publication_status:'published',verification_status:'verified',last_checked_at:now.toISOString()} as CommunityListing;

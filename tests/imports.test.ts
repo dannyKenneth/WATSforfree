@@ -23,6 +23,18 @@ test('vague free admission is not free food; discounts/purchases/paid tickets do
   const pwyc=normalizeEvent(eventFixture({name:'Pay what you can lunch',description:'Pay what you can meals for students. No purchase required.'}),source,now);
   assert.equal(pwyc.decision,'publish');assert.equal(pwyc.fields.pricing_type,'pwyc');
 });
+
+test('purchase and fee wording from the review never auto-publishes',()=>{
+  for(const description of ['Free pizza when you buy a drink.','Free pizza. Required purchase of a beverage.','Free pizza. Registration fee applies.','Free pizza. Pay at the door.','Free pizza. A purchase of an entree qualifies.','Free pizza. Fees may apply.']){
+    const candidate=normalizeEvent(eventFixture({description}),source,now);
+    assert.notEqual(candidate.decision,'publish',description);
+    assert.equal(candidate.fields.pricing_type,'other',description);
+  }
+  assert.equal(normalizeEvent(eventFixture({description:'Free pizza for students.'}),source,now).decision,'hold');
+  for(const description of ['Free pizza. No purchase required.','Free pizza. No purchase required. No registration fee.','Pay what you can meals. No purchase necessary.']){
+    assert.equal(normalizeEvent(eventFixture({description}),source,now).decision,'publish',description);
+  }
+});
 test('unapproved/social/discovery/nonlocal/unclear dates remain review leads',()=>{
   assert.equal(normalizeEvent(eventFixture(),{...source,publish_approved:false},now).decision,'hold');
   assert.equal(normalizeEvent(eventFixture(),{...source,official:false},now).decision,'hold');

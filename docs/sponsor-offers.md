@@ -87,8 +87,7 @@ into public terms.
 ## Owner setup; no activation performed
 
 1. Apply prior migrations and 202612210005 to a disposable local Supabase database.
-   Run supabase/tests/sponsor_offers.sql there. No local Postgres runtime is
-   available in this workspace, so these integration checks remain unexecuted.
+   Run supabase/tests/sponsor_offers.sql there. The local PGlite harness now executes these SQL checks; real Supabase/provider staging is still required.
 2. Obtain/document sponsor approval for scheduled public reads and redistribution.
    Set sponsor_control.access_approved=true and permission_note via a trusted
    owner connection. Set enabled=true only for an authorized rollout.
@@ -134,17 +133,12 @@ The separate local-only preview /sponsor?scenario=two|one|empty|failed in
 tests/map-preview supports rendered block/feed/fallback checks with fake data.
 Production routes never import these fixtures.
 
-Observed checks: all 47 unit/fixture tests passed (seven sponsor tests); TypeScript
+Observed checks: the final suite contains 49 unit/fixture tests (seven sponsor tests); TypeScript
 and production build passed; lint has only the existing Navbar image warning.
 Rendered HTML for two/one/empty/failed scenarios contained respectively 2/1/0/0
 sponsor cards before the community heading, with no map/filter/vote controls
 inside the sponsor wrapper and the official fallback link in every case.
 /login rendered the unconfigured fallback, /admin/sponsor denied unauthenticated
-access, and the disabled refresh endpoint returned 503. Pixel/keyboard/mobile
-browser inspection is unverified: automatic approval review blocked reading an
-existing personal browser window outside the task; that window was left untouched.
+access, and the disabled refresh endpoint returned 503. The Playwright suite now uses an isolated headless browser and verifies styled sponsor separation, mobile controls, recurring-feed order, and every fallback case. It does not read personal browser profiles.
 
-Database RLS, lease/concurrency, admin writes and cron HTTP delivery require the
-disposable-local SQL test and remain unexecuted here. Parser/store fixtures are
-not PostgreSQL concurrency coverage. No production writes, deploy, purchases,
-external accounts or scheduler activation are performed by this phase.
+Database RLS and lease/admin SQL checks now run in isolated PGlite PostgreSQL. Real simultaneous connections, GoTrue accounts and cron HTTP delivery still require staging. See review-fixes.md. No production writes, deployment, purchases, external accounts or scheduler activation ran.

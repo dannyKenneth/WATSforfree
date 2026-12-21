@@ -4,14 +4,13 @@ import type { PublicListing } from './community.ts';
 export const CAMPUS_BOUNDS: [[number, number], [number, number]] = [
   [43.460, -80.558], [43.483, -80.515],
 ];
-export type MapFilters = { category: string; campus: string; pricing: 'free' | 'all' };
-export const DEFAULT_MAP_FILTERS: MapFilters = { category: 'food', campus: 'all', pricing: 'free' };
+export type MapFilters = { category: string; campus: string };
+export const DEFAULT_MAP_FILTERS: MapFilters = { category: 'food', campus: 'all' };
 
 export function mapFeedListings(rows: PublicListing[], filters: MapFilters, now: number) {
   return rows.filter(row => Date.parse(row.nextEnd) > now
     && (filters.category === 'all' || row.category === filters.category)
-    && (filters.campus === 'all' || row.campus === filters.campus)
-    && (filters.pricing === 'all' || row.pricing === 'Free'))
+    && (filters.campus === 'all' || row.campus === filters.campus))
     .map(row => row.availability === 'Upcoming' && Date.parse(row.nextStart) <= now
       ? {...row, availability: 'Availability unconfirmed' as const} : row);
 }

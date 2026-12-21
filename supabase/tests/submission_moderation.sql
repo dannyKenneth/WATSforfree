@@ -42,15 +42,15 @@ end $$;
 reset role;
 set local role anon;
 do $$ begin
-  if not exists(select 1 from public.community_listings where source_record_id='fixture-response') then raise exception 'Approved offer not public'; end if;
+  if not exists(select 1 from public.community_listings where title='Approved fixture') then raise exception 'Approved offer not public'; end if;
 end $$;
 reset role;
 set local role authenticated;
 set local request.jwt.claim.sub='10000000-0000-4000-8000-000000000001';
-select public.moderate_listing('submission','20000000-0000-4000-8000-000000000001',1,'unpublish','{}','Paused locally',false);
+select public.moderate_listing('listing',(select listing_id from public.listing_submissions where id='20000000-0000-4000-8000-000000000001'),1,'unpublish','{}','Paused locally',false);
 reset role;
 set local role anon;
 do $$ begin
-  if exists(select 1 from public.community_listings where source_record_id='fixture-response') then raise exception 'Unpublished offer leaked'; end if;
+  if exists(select 1 from public.community_listings where title='Approved fixture') then raise exception 'Unpublished offer leaked'; end if;
 end $$;
 rollback;
