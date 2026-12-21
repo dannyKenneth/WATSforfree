@@ -7,10 +7,12 @@ import { signIn, signUp } from "@/app/actions/auth";
 interface AuthFormProps {
   mode: "login" | "signup";
   confirmationFailed?: boolean;
+  compact?: boolean;
 }
 
 export default function AuthForm({
   mode,
+  compact = false,
   confirmationFailed = false,
 }: AuthFormProps) {
   const isSignUp = mode === "signup";
@@ -25,7 +27,7 @@ export default function AuthForm({
   );
 
   return (
-    <main className="flex min-h-screen items-center justify-center px-6 py-16">
+    <main className={`flex items-center justify-center px-6 py-16 ${compact ? "" : "min-h-screen"}`}>
       <div className="w-full max-w-md rounded-3xl border border-white/10 bg-[#18093E]/80 p-8 shadow-2xl shadow-black/20 sm:p-10">
         <Link href="/" className="text-sm font-semibold text-amber-400">
           WATsForFree

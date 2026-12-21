@@ -1,12 +1,11 @@
+import { signOut } from "@/app/actions/auth";
 import Link from "next/link";
-import listingsData from "@/data/listings.json";
+import CommunityBrowser from "@/components/CommunityBrowser";
 import { redirect } from "next/navigation";
-import ListingsFeed from "@/components/ListingsFeed";
-import type { Listing } from "@/lib/listings";
 import { getSupabasePublicConfig } from "@/lib/supabase/config";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 
-const listings: Listing[] = listingsData;
+
 
 export default async function ListingsPage() {
   if (!getSupabasePublicConfig()) {
@@ -40,5 +39,5 @@ export default async function ListingsPage() {
     redirect("/login");
   }
 
-  return <ListingsFeed email={user.email ?? ""} listings={listings} />;
+  return <main><header className="mx-auto flex max-w-6xl justify-between px-6 pt-8"><Link href="/">WATsForFree</Link><form action={signOut}><button type="submit" className="text-amber-200 underline">Log out</button></form></header><CommunityBrowser /></main>;
 }

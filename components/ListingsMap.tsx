@@ -60,7 +60,9 @@ export default function ListingsMap({
           for (const listing of group) {
             const item = document.createElement("p");
             item.className = "my-2";
-            const title = document.createElement("span");
+            const title = document.createElement("a");
+            title.href = `/listings/${listing.id}`;
+            title.className = "block underline";
             title.textContent = listing.event;
             item.append(title);
 

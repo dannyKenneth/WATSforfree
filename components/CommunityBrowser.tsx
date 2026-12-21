@@ -1,0 +1,9 @@
+import { loadPublicListings } from '@/lib/community-server';
+import CommunityFeed from '@/components/CommunityFeed';
+
+export default async function CommunityBrowser() {
+  let listings;
+  try { listings=await loadPublicListings(); }
+  catch { return <section role="alert" className="mx-auto my-8 max-w-5xl rounded border border-white/20 p-6"><h2 className="text-xl font-semibold">Listings are temporarily unavailable</h2><p className="mt-2 text-slate-300">Please try again later. If you run this app locally, configure Supabase and apply the listing migration to your local database.</p><a href="/login" className="mt-4 inline-block text-amber-200 underline">Reload listings</a></section>; }
+  return <CommunityFeed listings={listings}/>;
+}
