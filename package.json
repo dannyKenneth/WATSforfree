@@ -12,7 +12,9 @@
     "test:submissions": "node --experimental-strip-types --test tests/submissions.test.ts",
     "test:votes": "node --experimental-strip-types --test tests/votes.test.ts",
     "test:imports": "node --experimental-strip-types --test tests/imports.test.ts",
-    "imports:dry-run": "node --experimental-strip-types scripts/import-dry-run.ts"
+    "imports:dry-run": "node --experimental-strip-types scripts/import-dry-run.ts",
+    "test:sponsor": "node --experimental-strip-types --test tests/sponsor.test.ts",
+    "sponsor:dry-run": "node --experimental-strip-types scripts/sponsor-dry-run.ts"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",

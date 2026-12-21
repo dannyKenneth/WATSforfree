@@ -44,3 +44,4 @@ next-env.d.ts
 
 # Read-only import CLI overlap guard
 .imports-dry-run.lock
+.sponsor-dry-run.lock
