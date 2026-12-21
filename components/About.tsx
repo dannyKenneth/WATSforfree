@@ -1,44 +1,40 @@
-'use client'
-
 import React from 'react'
-import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import { Bell, MapPin, Utensils, ShieldCheck } from "lucide-react"
 
 export default function About() {
   return (
-    <section className="relative w-full py-24 text-slate-100">
-      <div className="max-w-7xl mx-auto px-6 md:px-12">
+    <section id="about" aria-labelledby="about-heading" className="campus-width landing-section landing-about">
         
         {/* Section Header */}
-        <div className="max-w-3xl mb-16">
-          <h2 className="text-4xl md:text-5xl lg:text-6xl font-medium tracking-tighter text-white leading-tight">
+        <header className="landing-section-heading">
+          <h2 id="about-heading" className="landing-title">
             Built for students who want to eat well and save money.
           </h2>
-        </div>
+        </header>
 
         {/* Bento Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div className="landing-about-grid">
           
           {/* Bento Item 1: Large Featured Alert Box */}
-          <Card className="md:col-span-2 bg-white/[0.02] border-white/10 hover:border-white/20 transition-all duration-300 relative overflow-hidden group">
-            <CardHeader className="p-8 pb-4">
+          <article className="landing-about-item">
+            <header>
               <div className="w-10 h-10 rounded-xl bg-amber-400/10 border border-amber-400/20 flex items-center justify-center text-amber-400 mb-4">
                 <Bell className="w-5 h-5" />
               </div>
-              <CardTitle className="text-2xl font-medium tracking-tight text-white">
+              <h3 className="landing-item-title">
                 Real-Time Campus Alerts
-              </CardTitle>
-              <CardDescription className="text-slate-400 text-base font-normal max-w-lg mt-2">
+              </h3>
+              <p className="landing-copy">
                 Instant notifications the second leftover catering, club snacks, or event refreshments drop anywhere on campus.
-              </CardDescription>
-            </CardHeader>
-            <CardContent className="px-8 pb-8">
+              </p>
+            </header>
+            <div className="landing-example">
               {/* Mock Notification Graphic */}
-              <div className="mt-4 p-4 rounded-xl bg-black/40 border border-white/10 flex items-center justify-between">
+              <div className="flex flex-wrap items-center justify-between gap-3">
                 <div className="flex items-center gap-3">
                   <span className="relative flex h-3 w-3">
-                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                    <span className="absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
                     <span className="relative inline-flex rounded-full h-3 w-3 bg-emerald-500"></span>
                   </span>
                   <div>
@@ -50,23 +46,23 @@ export default function About() {
                   Live Drop
                 </Badge>
               </div>
-            </CardContent>
-          </Card>
+            </div>
+          </article>
 
           {/* Bento Item 2: Location & Mapping */}
-          <Card className="bg-white/[0.02] border-white/10 hover:border-white/20 transition-all duration-300 flex flex-col justify-between">
-            <CardHeader className="p-8">
+          <article className="landing-about-item">
+            <header>
               <div className="w-10 h-10 rounded-xl bg-amber-400/10 border border-amber-400/20 flex items-center justify-center text-amber-400 mb-4">
                 <MapPin className="w-5 h-5" />
               </div>
-              <CardTitle className="text-xl font-medium tracking-tight text-white">
+              <h3 className="landing-item-title">
                 Precision Pinpointing
-              </CardTitle>
-              <CardDescription className="text-slate-400 text-sm mt-2 leading-relaxed">
+              </h3>
+              <p className="landing-copy">
                 Clear building locations, exact floor numbers, and room directions so you never wander lost across campus.
-              </CardDescription>
-            </CardHeader>
-            <CardContent className="px-8 pb-8 pt-0">
+              </p>
+            </header>
+            <div className="landing-example">
               <div className="flex gap-2">
                 <Badge variant="outline" className="text-xs border-white/10 bg-white/5 text-slate-300">
                   MC Building
@@ -75,23 +71,23 @@ export default function About() {
                   3rd Floor
                 </Badge>
               </div>
-            </CardContent>
-          </Card>
+            </div>
+          </article>
 
           {/* Bento Item 3: Dietary Tags */}
-          <Card className="bg-white/[0.02] border-white/10 hover:border-white/20 transition-all duration-300">
-            <CardHeader className="p-8">
+          <article className="landing-about-item">
+            <header>
               <div className="w-10 h-10 rounded-xl bg-amber-400/10 border border-amber-400/20 flex items-center justify-center text-amber-400 mb-4">
                 <Utensils className="w-5 h-5" />
               </div>
-              <CardTitle className="text-xl font-medium tracking-tight text-white">
+              <h3 className="landing-item-title">
                 Dietary Filtering
-              </CardTitle>
-              <CardDescription className="text-slate-400 text-sm mt-2 leading-relaxed">
+              </h3>
+              <p className="landing-copy">
                 Filter drops instantly by dietary preference so you only get pinged for food you can actually eat.
-              </CardDescription>
-            </CardHeader>
-            <CardContent className="px-8 pb-8 pt-0 flex flex-wrap gap-2">
+              </p>
+            </header>
+            <div className="landing-example flex flex-wrap gap-2">
               <Badge className="bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
                 Halal
               </Badge>
@@ -101,26 +97,25 @@ export default function About() {
               <Badge className="bg-sky-500/20 text-sky-300 border border-sky-500/30">
                 Nut-Free
               </Badge>
-            </CardContent>
-          </Card>
+            </div>
+          </article>
 
           {/* Bento Item 4: Verified Drops */}
-          <Card className="md:col-span-2 bg-white/[0.02] border-white/10 hover:border-white/20 transition-all duration-300">
-            <CardHeader className="p-8">
+          <article className="landing-about-item">
+            <header>
               <div className="w-10 h-10 rounded-xl bg-amber-400/10 border border-amber-400/20 flex items-center justify-center text-amber-400 mb-4">
                 <ShieldCheck className="w-5 h-5" />
               </div>
-              <CardTitle className="text-2xl font-medium tracking-tight text-white">
+              <h3 className="landing-item-title">
                 Crowdsourced & Community-Verified
-              </CardTitle>
-              <CardDescription className="text-slate-400 text-base font-normal max-w-lg mt-2 leading-relaxed">
-                Live stock updates from students on the ground ensure you only show up when there's food still remaining.
-              </CardDescription>
-            </CardHeader>
-          </Card>
+              </h3>
+              <p className="landing-copy">
+                Live stock updates from students on the ground ensure you only show up when there&apos;s food still remaining.
+              </p>
+            </header>
+          </article>
 
         </div>
-      </div>
     </section>
   )
 }

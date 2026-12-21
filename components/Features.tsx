@@ -27,29 +27,29 @@ export function Features() {
   ];
 
   return (
-    <section className="relative w-full max-w-6xl mx-auto px-6 py-12 z-10">
+    <section id="features" aria-labelledby="features-heading" className="campus-width landing-section landing-features">
       {/* Section Header */}
-      <div className="text-center max-w-2xl mx-auto mb-12">
-        <h2 className="text-3xl md:text-5xl font-bold tracking-tight text-white mb-4">
+      <header className="landing-section-heading">
+        <h2 id="features-heading" className="landing-title">
           Everything you need. Zero noise.
         </h2>
-        <p className="text-slate-400 text-sm md:text-base leading-relaxed">
+        <p className="landing-copy">
           Engineered for UWaterloo and Laurier students to discover, verify, and reach campus perks before supplies run out.
         </p>
-      </div>
+      </header>
 
-      {/* 2x3 Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      {/* Feature grid */}
+      <div className="landing-features-grid">
         
         {/* CARD 1: Real-Time Feed */}
-        <div className="p-6 rounded-2xl bg-[#18093E]/70 border border-purple-500/20 backdrop-blur-xl hover:border-amber-400/40 transition-all flex flex-col justify-between group shadow-xl">
+        <div className="landing-feature">
           <div>
             <div className="flex items-center justify-between mb-6">
-              <div className="w-10 h-10 rounded-xl bg-amber-400/10 border border-amber-400/20 flex items-center justify-center text-amber-400 group-hover:scale-105 transition-transform">
+              <div className="w-10 h-10 rounded-xl bg-amber-400/10 border border-amber-400/20 flex items-center justify-center text-amber-400 ">
                 <Zap className="w-5 h-5" />
               </div>
               <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-[11px] font-mono font-medium text-emerald-400">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
                 LIVE UPDATES
               </span>
             </div>
@@ -87,10 +87,10 @@ export function Features() {
         </div>
 
         {/* CARD 2: Precise Location Coordinates */}
-        <div className="p-6 rounded-2xl bg-[#18093E]/70 border border-purple-500/20 backdrop-blur-xl hover:border-amber-400/40 transition-all flex flex-col justify-between group shadow-xl">
+        <div className="landing-feature">
           <div>
             <div className="flex items-center justify-between mb-6">
-              <div className="w-10 h-10 rounded-xl bg-amber-400/10 border border-amber-400/20 flex items-center justify-center text-amber-400 group-hover:scale-105 transition-transform">
+              <div className="w-10 h-10 rounded-xl bg-amber-400/10 border border-amber-400/20 flex items-center justify-center text-amber-400 ">
                 <MapPin className="w-5 h-5" />
               </div>
               <span className="text-xs font-mono text-purple-300/70">UW & WLU MAPS</span>
@@ -113,7 +113,7 @@ export function Features() {
             </div>
             
             <div className="w-full bg-white/5 h-2 rounded-full overflow-hidden">
-              <div className="bg-gradient-to-r from-amber-400 to-amber-200 h-full w-3/4 rounded-full" />
+              <div className="bg-amber-400 h-full w-3/4 rounded-full" />
             </div>
 
             <div className="flex justify-between items-center text-[11px] text-slate-400 pt-1">
@@ -127,10 +127,10 @@ export function Features() {
         </div>
 
         {/* CARD 3: Smart Push Alerts */}
-        <div className="p-6 rounded-2xl bg-[#18093E]/70 border border-purple-500/20 backdrop-blur-xl hover:border-amber-400/40 transition-all flex flex-col justify-between group shadow-xl">
+        <div className="landing-feature">
           <div>
             <div className="flex items-center justify-between mb-6">
-              <div className="w-10 h-10 rounded-xl bg-amber-400/10 border border-amber-400/20 flex items-center justify-center text-amber-400 group-hover:scale-105 transition-transform">
+              <div className="w-10 h-10 rounded-xl bg-amber-400/10 border border-amber-400/20 flex items-center justify-center text-amber-400 ">
                 <Bell className="w-5 h-5" />
               </div>
               <span className="text-xs font-mono text-purple-300/70">CUSTOM NOTIFS</span>
@@ -144,7 +144,7 @@ export function Features() {
 
           {/* Notification Stack Preview */}
           <div className="relative pt-2">
-            <div className="p-3.5 rounded-xl bg-amber-400/10 border border-amber-400/30 flex items-center gap-3 backdrop-blur-md transform -rotate-1 shadow-lg">
+            <div className="p-3.5 rounded-xl bg-amber-400/10 border border-amber-400/30 flex items-center gap-3">
               <div className="w-8 h-8 rounded-lg bg-amber-400 text-slate-950 flex items-center justify-center font-bold text-xs shrink-0">
                 WFS
               </div>
@@ -157,10 +157,10 @@ export function Features() {
         </div>
 
         {/* CARD 4: Community Verification */}
-        <div className="p-6 rounded-2xl bg-[#18093E]/70 border border-purple-500/20 backdrop-blur-xl hover:border-amber-400/40 transition-all flex flex-col justify-between group shadow-xl">
+        <div className="landing-feature">
           <div>
             <div className="flex items-center justify-between mb-6">
-              <div className="w-10 h-10 rounded-xl bg-amber-400/10 border border-amber-400/20 flex items-center justify-center text-amber-400 group-hover:scale-105 transition-transform">
+              <div className="w-10 h-10 rounded-xl bg-amber-400/10 border border-amber-400/20 flex items-center justify-center text-amber-400 ">
                 <ShieldCheck className="w-5 h-5" />
               </div>
               <span className="text-xs font-mono text-emerald-400 font-medium">99.4% ACCURACY</span>
@@ -193,10 +193,10 @@ export function Features() {
         </div>
 
         {/* CARD 5: Category Filters */}
-        <div className="p-6 rounded-2xl bg-[#18093E]/70 border border-purple-500/20 backdrop-blur-xl hover:border-amber-400/40 transition-all flex flex-col justify-between group shadow-xl">
+        <div className="landing-feature">
           <div>
             <div className="flex items-center justify-between mb-6">
-              <div className="w-10 h-10 rounded-xl bg-amber-400/10 border border-amber-400/20 flex items-center justify-center text-amber-400 group-hover:scale-105 transition-transform">
+              <div className="w-10 h-10 rounded-xl bg-amber-400/10 border border-amber-400/20 flex items-center justify-center text-amber-400 ">
                 <Filter className="w-5 h-5" />
               </div>
               <span className="text-xs font-mono text-purple-300/70">SMART FILTERS</span>
@@ -213,10 +213,12 @@ export function Features() {
             {filters.map((filter) => (
               <button
                 key={filter.id}
+                type="button"
+                aria-pressed={activeFilter === filter.id}
                 onClick={() => setActiveFilter(filter.id)}
                 className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${
                   activeFilter === filter.id
-                    ? "bg-amber-400 text-slate-950 shadow-md shadow-amber-400/20"
+                    ? "bg-amber-400 text-slate-950"
                     : "bg-white/[0.05] text-slate-300 hover:bg-white/10 border border-white/10"
                 }`}
               >
@@ -227,10 +229,10 @@ export function Features() {
         </div>
 
         {/* CARD 6: Schedule Sync */}
-        <div className="p-6 rounded-2xl bg-[#18093E]/70 border border-purple-500/20 backdrop-blur-xl hover:border-amber-400/40 transition-all flex flex-col justify-between group shadow-xl">
+        <div className="landing-feature">
           <div>
             <div className="flex items-center justify-between mb-6">
-              <div className="w-10 h-10 rounded-xl bg-amber-400/10 border border-amber-400/20 flex items-center justify-center text-amber-400 group-hover:scale-105 transition-transform">
+              <div className="w-10 h-10 rounded-xl bg-amber-400/10 border border-amber-400/20 flex items-center justify-center text-amber-400 ">
                 <Calendar className="w-5 h-5" />
               </div>
               <span className="text-xs font-mono text-purple-300/70">TIMETABLE FIT</span>
@@ -245,6 +247,8 @@ export function Features() {
           {/* Interactive Calendar Sync Button */}
           <div className="pt-2">
             <button
+              type="button"
+              aria-pressed={synced}
               onClick={() => setSynced(!synced)}
               className={`w-full py-2.5 px-4 rounded-xl text-xs font-semibold flex items-center justify-center gap-2 border transition-all ${
                 synced
