@@ -40,7 +40,7 @@ function addDay(day: string) { return new Date(Date.parse(day+'T00:00:00Z')+8640
 function validDay(day: unknown): day is string {
   return typeof day === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(day) && Number.isFinite(Date.parse(day)) && new Date(day).toISOString().slice(0,10) === day;
 }
-function validRecurrence(r: Recurrence) {
+export function validRecurrence(r: Recurrence) {
   return validDay(r.start_date) && validDay(r.end_date) && r.start_date <= r.end_date
     && ['daily','weekdays','weekly','custom'].includes(r.frequency)
     && [r.start_time,r.end_time].every(t=>typeof t==='string' && /^([01]\d|2[0-3]):[0-5]\d$/.test(t))
@@ -50,7 +50,7 @@ function validRecurrence(r: Recurrence) {
 }
 // Round-trip both modern Toronto offsets: skip nonexistent spring times, and
 // choose the earlier instance of ambiguous autumn times deterministically.
-function wallTime(day: string, time: string): Date | null {
+export function wallTime(day: string, time: string): Date | null {
   for (const offset of ['-04:00','-05:00']) {
     const candidate = new Date(`${day}T${time}:00${offset}`);
     const local = localKey(candidate);

@@ -8,6 +8,8 @@ import Action from "@/components/Action";
 import FAQ from "@/components/FAQ";
 
 
+export const dynamic = 'force-dynamic';
+
 export default function Home() {
   return (
     <div className="landing-page">

@@ -1,3 +1,4 @@
+import SubmitFreebie from '@/components/SubmitFreebie';
 import Link from "next/link";
 import HowItWorksLink from "@/components/HowItWorksLink";
 
@@ -11,6 +12,7 @@ export default function Hero() {
         <Link href="/signup" className="landing-button landing-button-primary">Find Free Stuff</Link>
         <HowItWorksLink className="landing-button landing-button-secondary">How it works</HowItWorksLink>
       </div>
+      <SubmitFreebie/>
     </section>
   );
 }
