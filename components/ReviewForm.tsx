@@ -31,7 +31,7 @@ export default function ReviewForm({target,record,privateDetails}:{target:'submi
     <form action={action} className="space-y-5">
       <input type="hidden" name="target" value={target}/><input type="hidden" name="id" value={value(record.id)}/><input type="hidden" name="version" value={value(record.revision??record.moderation_version)}/>
       <input type="hidden" name="recurring_schedule" value={value(requested)}/>
-      <input type="hidden" name="source_record_id" value={value(record.submission_key??r.source_record_id)}/>
+      <input type="hidden" name="source_record_id" value={value(r.source_record_id??record.submission_key)}/>
       <div className="grid gap-5 sm:grid-cols-2">{field('title','Title')}{field('organizer','Organizer/group')}{select('category','Category',['food','merch','supplies'],'food')}{select('campus','Campus',['waterloo','laurier','community'],'waterloo')}{field('venue','Exact venue')}{field('address','Address')}{field('start_date','Start/series start date (Toronto)','date')}{field('start_time','Start time','time')}{field('end_date','End/series end date (Toronto)','date')}{field('end_time','End time','time')}{select('pricing','Advertised item pricing',['free','pwyc','other','unclear'],'unclear')}{select('availability','Availability',['unknown','available','unavailable'],'unknown')}</div>
       {area('what_is_free','What is free / summary',true)}{area('conditions','Price and redemption conditions',true)}{area('eligibility','Eligibility / student ID / RSVP')}{area('availability_notes','Availability notes')}
       <label className="flex items-start gap-3"><input className="mt-1" type="checkbox" name="requires_purchase" defaultChecked={r.requires_purchase===true}/>Requires another purchase (ineligible for publication)</label>

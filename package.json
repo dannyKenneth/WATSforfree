@@ -10,7 +10,9 @@
     "test:listings": "node --experimental-strip-types --test tests/community.test.ts tests/community-map.test.ts",
     "preview:map": "next dev tests/map-preview --hostname 127.0.0.1 --port 3001",
     "test:submissions": "node --experimental-strip-types --test tests/submissions.test.ts",
-    "test:votes": "node --experimental-strip-types --test tests/votes.test.ts"
+    "test:votes": "node --experimental-strip-types --test tests/votes.test.ts",
+    "test:imports": "node --experimental-strip-types --test tests/imports.test.ts",
+    "imports:dry-run": "node --experimental-strip-types scripts/import-dry-run.ts"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",
