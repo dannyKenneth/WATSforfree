@@ -1,0 +1,14 @@
+.community-map { min-width: 0; }
+.community-map-canvas { height: 400px; width: 100%; border-radius: .75rem; touch-action: pan-y !important; }
+.community-map-canvas.touch-enabled { touch-action: none !important; }
+.community-map :is(a, button, [tabindex]):focus-visible { outline: 3px solid #fbbf24; outline-offset: 3px; }
+.community-pin { border: none; background: none; }
+.community-pin > span { display: grid; place-items: center; width: 44px; height: 44px; border: 3px solid #fff; border-radius: 50%; background: #fbbf24; color: #0f172a; font: 700 14px/1 system-ui, sans-serif; box-shadow: 0 1px 4px #0005; }
+.community-upcoming > span { border: 3px dashed #0f172a; outline: 2px solid white; background: #fff3c4; }
+.community-cluster > span { background: #312e81; color: white; }
+.community-map .leaflet-popup-content { max-height: 230px; overflow-y: auto; line-height: 1.5; color: #0f172a; }
+.community-map .leaflet-popup-content li { margin-block: 1rem; }
+.community-map .leaflet-popup-content a { display: inline-block; padding-block: .5rem; color: #1e3a8a; font-weight: 600; text-decoration: underline; }
+.community-map .leaflet-control-zoom a { min-height: 44px; min-width: 44px; line-height: 44px; }
+.community-map .leaflet-tooltip { max-width: min(280px, 70vw); white-space: normal; }
+@media (max-width: 600px) { .community-map-canvas { height: 340px; } }

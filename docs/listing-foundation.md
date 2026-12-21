@@ -61,8 +61,8 @@ instance when wall time repeats. It searches at most 3,660 dates and fails close
 on malformed/exhausted schedules. This modern Toronto resolver supports the current
 UTC-4/UTC-5 rules, not arbitrary historical timezones. Current-term recurring offers
 rank first; future one-offs show Upcoming. Availability unknown never says Available
-now. Unavailable offers are hidden. Map pins additionally require a current food
-occurrence and verified coordinate pair; Free and PWYC share map/feed. No invented
+now. Unavailable offers are hidden. The map phase adds shared category/pricing controls and permits labeled upcoming
+pins with verified coordinates; see map-verification.md for current defaults. No invented
 campus fallback pins are used. Client timers remove ended occurrences; refresh fetches
 the next occurrence and new publication states. Publication changes are authoritative
 on each server request; open browser snapshots are not realtime subscriptions.

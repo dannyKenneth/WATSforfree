@@ -7,7 +7,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "test:listings": "node --experimental-strip-types --test tests/community.test.ts"
+    "test:listings": "node --experimental-strip-types --test tests/community.test.ts tests/community-map.test.ts",
+    "preview:map": "next dev tests/map-preview --hostname 127.0.0.1 --port 3001"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",

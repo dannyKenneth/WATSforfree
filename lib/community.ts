@@ -105,7 +105,8 @@ export function publicListing(row: CommunityListing, now = new Date()): PublicLi
   const occurrence = nextOccurrence(row,now);
   if (!occurrence) return null;
   const active=occurrence.start<=now;
-  const coordinates = row.location_verified_at && Number.isFinite(row.latitude) && Number.isFinite(row.longitude)
+  const coordinates = row.location_verified_at && Date.parse(row.location_verified_at)<=now.getTime()
+    && row.location.trim() && row.venue_address.trim() && Number.isFinite(row.latitude) && Number.isFinite(row.longitude)
     && Math.abs(row.latitude!)<=90 && Math.abs(row.longitude!)<=180
     ? {latitude:row.latitude!,longitude:row.longitude!}:null;
   // Explicit allowlist. Private fields and raw database rows never cross this boundary.
