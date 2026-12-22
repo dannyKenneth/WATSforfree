@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
+import Image from 'next/image';
 import { eventTime, type PublicListing } from '@/lib/community';
 import { CAMPUS_BOUNDS, clusterVenues, groupVenues, listingHref } from '@/lib/community-map';
 import type { Map as LeafletMap, LayerGroup } from 'leaflet';
@@ -75,13 +76,14 @@ export default function CommunityMap({listings, now}: {listings: PublicListing[]
           const label=cluster ? `${posts.length} listings at ${group.length} nearby venues. Zoom in.`
             : single ? `${first.title}. ${first.pricing}. ${upcoming?'Upcoming. ':''}${eventTime(first.nextStart)}. ${first.location}. Open listing.`
             : `${posts.length} listings at this venue. Choose a listing.`;
-          const code=cluster || !single ? String(posts.length) : `${first.category==='food'?'F':first.category==='merch'?'M':'S'}${first.pricing==='Pay what you can'?'P':''}`;
+          const content=cluster || !single ? String(posts.length)
+            : `<img src="/map-icons/${first.category}.svg" width="24" height="24" alt="" aria-hidden="true">${first.pricing==='Pay what you can'?'<small class="community-price-badge">P</small>':''}`;
           const marker=L.marker([
             group.reduce((s,v)=>s+v.latitude,0)/group.length,
             group.reduce((s,v)=>s+v.longitude,0)/group.length,
           ], {keyboard:true,title:label,alt:label,icon:L.divIcon({
             className:`community-pin ${cluster?'community-cluster':''} ${single&&upcoming?'community-upcoming':''}`,
-            html:`<span>${code}</span>`,iconSize:[44,44],iconAnchor:[22,22],
+            html:`<span>${content}</span>`,iconSize:[44,44],iconAnchor:[22,22],
           })}).addTo(layer);
           marker.getElement()?.setAttribute('aria-label', label);
           if (single) marker.getElement()?.setAttribute('data-listing-id',first.id);
@@ -126,6 +128,9 @@ export default function CommunityMap({listings, now}: {listings: PublicListing[]
     {!ready&&!failed&&<p role="status">Loading map…</p>}
     {(failed||tileError)&&<p role="alert" className="mt-3 text-amber-200">{failed?'The map could not load.':'Some map tiles could not load.'} All matching listings and their detail links are available below.</p>}
     <p role="status" className="mt-3 text-sm text-slate-300">{mappedCount ? `${mappedCount} matching posts have confirmed map locations.` : "No matching posts have confirmed map locations. Check the listings below."}</p>
-    <p className="mt-3 text-sm text-slate-300">F = Food · M = Merch · S = Supplies · P = Pay what you can. Dashed pins are upcoming. Numbered circles group listings; zoom in or choose a post. Only confirmed venue coordinates are plotted.</p>
+    <div className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-sm text-slate-300" aria-label="Map legend">
+      {(['food','merch','supplies'] as const).map(category=><span key={category} className="inline-flex items-center gap-2"><span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-amber-400"><Image src={`/map-icons/${category}.svg`} width={20} height={20} alt=""/></span><span className="capitalize">{category}</span></span>)}
+    </div>
+    <p className="mt-3 text-sm text-slate-300">P = Pay what you can. Dashed pins are upcoming. Numbered circles group listings; zoom in or choose a post. Only confirmed venue coordinates are plotted.</p>
   </div>;
 }
