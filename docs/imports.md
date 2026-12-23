@@ -1,5 +1,44 @@
 # Daily community imports — disabled until owner activation
 
+## Daily refresh and automatic removal
+
+`vercel.json` now declares a daily GET request to `/api/imports/daily` at 11:00
+UTC (06:00 Toronto in winter, 07:00 in summer). The job runs on the production
+deployment after deployment and configuration; adding this file does not activate
+any source or database. Vercel supplies `Authorization: Bearer <CRON_SECRET>`.
+The existing POST route continues to accept only `IMPORTS_CRON_SECRET` for the
+alternative Supabase scheduler. Configure one scheduler, not both.
+
+Both routes require `IMPORTS_ENABLED=true`. Apply migration
+`202612230007_listing_expiry.sql` after 001–006 and configure the existing
+`IMPORTS_DB_TOKEN` and database gate. Each invocation first marks published rows
+`expired` when `ends_at` or `expires_at` has passed. This happens before source
+fetches and even on a repeated daily job, so fetch failures do not block cleanup.
+Expired rows are removed from public queries immediately by existing RLS; open
+feeds also hide ended occurrences on their minute timer. Cleanup preserves
+moderation history, deduplication records and votes rather than breaking their
+database references. Ongoing recurring programs keep their future occurrences.
+
+The importer rechecks configured sources, adds eligible offers without duplicates,
+refreshes unchanged offers, and queues changed/unclear offers for review. A failed
+source does not delete its still-current offers. Failed fetches and unavailable
+storage produce HTTP 503 so scheduler monitoring can distinguish failures from
+successful updates. Missing enabled sources return `unconfigured` (HTTP 503),
+after expiry cleanup, without claiming a successful daily import. Daily job keys
+prevent duplicate imports if schedulers overlap.
+
+Google, Instagram and LinkedIn are still discovery channels, not connected
+automatic search APIs. The research notes in `free-stuff-leads-2026-12-23.md` do
+not enable scraping or publication. A search/API integration and verified source
+configuration are still required to discover new social/search results daily.
+
+For the Vercel deployment at watsforfree.ca, set `CRON_SECRET`,
+`IMPORTS_ENABLED=true`, `IMPORTS_DB_TOKEN` and the Supabase public configuration
+in production, apply the migrations and enable approved source records, then
+redeploy. Check `/admin/imports` and the hosting scheduler's run history after an
+authenticated test request. No production configuration or activation was
+performed from this workspace.
+
 This phase does not deploy, run production imports, enable a scheduler, buy credits,
 apply migrations or seed public offers. It reuses Next.js and Supabase. The regular
 feed remains honestly empty unless a real eligible listing is published. Existing

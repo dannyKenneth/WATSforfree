@@ -11,12 +11,12 @@
     "preview:map": "next dev tests/map-preview --hostname 127.0.0.1 --port 3001",
     "test:submissions": "node --experimental-strip-types --test tests/submissions.test.ts",
     "test:votes": "node --experimental-strip-types --test tests/votes.test.ts",
-    "test:imports": "node --experimental-strip-types --test tests/imports.test.ts",
+    "test:imports": "node --experimental-strip-types --test tests/imports.test.ts tests/daily-imports.test.ts",
     "imports:dry-run": "node --experimental-strip-types scripts/import-dry-run.ts",
     "test:sponsor": "node --experimental-strip-types --test tests/sponsor.test.ts",
     "test:database": "node --experimental-strip-types --test tests/database.test.ts",
     "test:browser": "playwright test",
-    "test:unit": "node --experimental-strip-types --test tests/community.test.ts tests/community-map.test.ts tests/submissions.test.ts tests/votes.test.ts tests/imports.test.ts tests/sponsor.test.ts tests/candidate-review.test.ts",
+    "test:unit": "node --experimental-strip-types --test tests/community.test.ts tests/community-map.test.ts tests/submissions.test.ts tests/votes.test.ts tests/imports.test.ts tests/daily-imports.test.ts tests/sponsor.test.ts tests/candidate-review.test.ts",
     "sponsor:dry-run": "node --experimental-strip-types scripts/sponsor-dry-run.ts"
   },
   "dependencies": {
