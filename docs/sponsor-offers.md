@@ -1,9 +1,9 @@
 # Chef On Call sponsorship
 
-The public listings browser renders a separately labeled "Sponsored by Chef On
-Call" block before submissions, the community map/controls, and all recurring or
-one-off community cards. Both /login and the authenticated /listings route reuse
-it. Sponsor data never enters community_listings, map inputs, category/free-only
+The authenticated /listings route renders a separately labeled "Sponsored by Chef
+On Call" block before submissions, the community map/controls, and all recurring or
+one-off community cards, only after the server verifies the signed-in user. Public
+pages, including /login, do not load or render the banner. Sponsor data never enters community_listings, map inputs, category/free-only
 filters, vote state or community sorting. The official link is always
 https://chefoncalldelivery.com/studentdeals, including empty/error/unconfigured states.
 

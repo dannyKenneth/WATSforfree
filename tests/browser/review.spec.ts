@@ -4,6 +4,14 @@ const preview='http://127.0.0.1:3001';
 test.beforeEach(async({page})=>{
   await page.route('https://*.tile.openstreetmap.org/**',route=>route.abort());
 });
+test('signed-out pages never render the sponsor banner',async({page})=>{
+  for(const path of ['/','/login','/signup','/listings']){
+    await page.goto(path);
+    await expect(page.locator('main')).toBeVisible();
+    await expect(page.locator('[data-sponsor="chef-on-call"]')).toHaveCount(0);
+    await expect(page.getByRole('link',{name:/View current student deals/})).toHaveCount(0);
+  }
+});
 for(const width of [1440,1024,390]){
   test('landing layout and primary CTA at '+width+'px',async({page},info)=>{
     await page.setViewportSize({width,height:1000});

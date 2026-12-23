@@ -1,6 +1,8 @@
 import { signOut } from "@/app/actions/auth";
 import Link from "next/link";
 import CommunityBrowser from "@/components/CommunityBrowser";
+import SponsorSection from "@/components/SponsorSection";
+import { loadSponsorOffers } from "@/lib/sponsor/server";
 import { redirect } from "next/navigation";
 import { getSupabasePublicConfig } from "@/lib/supabase/config";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
@@ -32,12 +34,12 @@ export default async function ListingsPage() {
 
   const supabase = await createSupabaseServerClient();
   const {
-    data: { user },
+    data: { user }, error,
   } = await supabase.auth.getUser();
 
-  if (!user) {
+  if (error || !user) {
     redirect("/login");
   }
 
-  return <main><header className="mx-auto flex max-w-6xl justify-between px-6 pt-8"><Link href="/">WATsForFree</Link><form action={signOut}><button type="submit" className="text-amber-200 underline">Log out</button></form></header><CommunityBrowser /></main>;
+  return <main><header className="mx-auto flex max-w-6xl justify-between px-6 pt-8"><Link href="/">WATsForFree</Link><form action={signOut}><button type="submit" className="text-amber-200 underline">Log out</button></form></header><SponsorSection offers={await loadSponsorOffers()}/><CommunityBrowser /></main>;
 }
